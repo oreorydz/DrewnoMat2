@@ -33,7 +33,4 @@ public interface WoodDao {
 
     @Query("UPDATE wood SET isDry = :isDry WHERE id = :woodId")
     void updateDryStatus(int woodId, boolean isDry);
-
-    @Query("UPDATE wood SET measurementFrequencyDays = :freq WHERE id = :woodId")
-    void updateFrequency(int woodId, int freq);
 }

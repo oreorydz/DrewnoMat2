@@ -26,6 +26,7 @@ import androidx.work.*;
 
 import java.io.IOException;
 import java.util.List;
+import java.util.concurrent.TimeUnit;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -53,9 +54,16 @@ public class MainActivity extends AppCompatActivity {
         setupRecyclerView();
         loadWood();
 
-        btnCamera.setOnClickListener(v -> openCamera());
-        btnGallery.setOnClickListener(v -> openGallery());
+//        btnCamera.setOnClickListener(v -> openCamera());
+//        btnGallery.setOnClickListener(v -> openGallery());
         btnSave.setOnClickListener(v -> saveWood());
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            if (ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS) !=
+                    PackageManager.PERMISSION_GRANTED) {
+                ActivityCompat.requestPermissions(this, new String[]{Manifest.permission.POST_NOTIFICATIONS}, 101);
+            }
+        }
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             NotificationHelper.createChannel(this);
@@ -63,7 +71,7 @@ public class MainActivity extends AppCompatActivity {
 
         PeriodicWorkRequest work = new PeriodicWorkRequest.Builder(
                 ReminderWorker.class,
-                1, java.util.concurrent.TimeUnit.DAYS
+                1, TimeUnit.SECONDS
         ).build();
 
         WorkManager.getInstance(this).enqueueUniquePeriodicWork(
@@ -83,10 +91,10 @@ public class MainActivity extends AppCompatActivity {
 
         cbSawdust = findViewById(R.id.cbSawdust);
 
-        imagePreview = findViewById(R.id.imagePreview);
-
-        btnCamera = findViewById(R.id.btnCamera);
-        btnGallery = findViewById(R.id.btnGallery);
+//        imagePreview = findViewById(R.id.imagePreview);
+//
+//        btnCamera = findViewById(R.id.btnCamera);
+//        btnGallery = findViewById(R.id.btnGallery);
         btnSave = findViewById(R.id.btnSave);
 
         recyclerView = findViewById(R.id.recyclerView);
@@ -138,9 +146,9 @@ public class MainActivity extends AppCompatActivity {
             wood.initialMoisture = Float.parseFloat(etMoisture.getText().toString());
         }
 
-        if (imageUri != null) {
-            wood.photoPath = imageUri.toString();
-        }
+//        if (imageUri != null) {
+//            wood.photoPath = imageUri.toString();
+//        }
 
         new Thread(() -> woodDao.insertWood(wood)).start();
 
@@ -157,48 +165,48 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
-    private void openCamera() {
-        if (ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) {
-            openCameraIntent();
-        } else {
-            requestPermissionLauncher.launch(Manifest.permission.CAMERA);
-        }
-    }
+//    private void openCamera() {
+//        if (ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) {
+//            openCameraIntent();
+//        } else {
+//            requestPermissionLauncher.launch(Manifest.permission.CAMERA);
+//        }
+//    }
+//
+//    private void openCameraIntent() {
+//        Intent intent = new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
+//        cameraLauncher.launch(intent);
+//    }
+//
+//    private void openGallery() {
+//        Intent intent = new Intent(Intent.ACTION_PICK, MediaStore.Images.Media.EXTERNAL_CONTENT_URI);
+//        galleryLauncher.launch(intent);
+//    }
 
-    private void openCameraIntent() {
-        Intent intent = new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
-        cameraLauncher.launch(intent);
-    }
-
-    private void openGallery() {
-        Intent intent = new Intent(Intent.ACTION_PICK, MediaStore.Images.Media.EXTERNAL_CONTENT_URI);
-        galleryLauncher.launch(intent);
-    }
-
-    private final ActivityResultLauncher<String> requestPermissionLauncher =
-            registerForActivityResult(new ActivityResultContracts.RequestPermission(), isGranted -> {
-                if (isGranted) {
-                    openCameraIntent();
-                } else {
-                    Toast.makeText(this, "Wymagana zgoda na użycie aparatu", Toast.LENGTH_SHORT).show();
-                }
-            });
-
-    private final ActivityResultLauncher<Intent> cameraLauncher =
-            registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), result -> {
-                if (result.getResultCode() == RESULT_OK && result.getData() != null) {
-                    Bitmap photo = (Bitmap) result.getData().getExtras().get("data");
-                    imagePreview.setImageBitmap(photo);
-                }
-            });
-
-    private final ActivityResultLauncher<Intent> galleryLauncher =
-            registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), result -> {
-                if (result.getResultCode() == RESULT_OK && result.getData() != null) {
-                    imageUri = result.getData().getData();
-                    imagePreview.setImageURI(imageUri);
-                }
-            });
+//    private final ActivityResultLauncher<String> requestPermissionLauncher =
+//            registerForActivityResult(new ActivityResultContracts.RequestPermission(), isGranted -> {
+//                if (isGranted) {
+//                    openCameraIntent();
+//                } else {
+//                    Toast.makeText(this, "Wymagana zgoda na użycie aparatu", Toast.LENGTH_SHORT).show();
+//                }
+//            });
+//
+//    private final ActivityResultLauncher<Intent> cameraLauncher =
+//            registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), result -> {
+//                if (result.getResultCode() == RESULT_OK && result.getData() != null) {
+//                    Bitmap photo = (Bitmap) result.getData().getExtras().get("data");
+//                    imagePreview.setImageBitmap(photo);
+//                }
+//            });
+//
+//    private final ActivityResultLauncher<Intent> galleryLauncher =
+//            registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), result -> {
+//                if (result.getResultCode() == RESULT_OK && result.getData() != null) {
+//                    imageUri = result.getData().getData();
+//                    imagePreview.setImageURI(imageUri);
+//                }
+//            });
 }
 
 class WoodAdapter extends RecyclerView.Adapter<WoodAdapter.ViewHolder> {
@@ -227,10 +235,10 @@ class WoodAdapter extends RecyclerView.Adapter<WoodAdapter.ViewHolder> {
             intent.putExtra("woodId", wood.id);
             v.getContext().startActivity(intent);
         });
-        ImageView icon = holder.itemView.findViewById(android.R.id.icon);
-        if (wood.photoPath != null) {
-            icon.setImageURI(Uri.parse(wood.photoPath));
-        }
+//        ImageView icon = holder.itemView.findViewById(android.R.id.icon);
+//        if (wood.photoPath != null) {
+//            icon.setImageURI(Uri.parse(wood.photoPath));
+//        }
     }
 
     @Override

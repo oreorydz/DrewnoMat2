@@ -12,7 +12,7 @@ import androidx.room.RoomDatabase;
                 MeasurementEntity.class,
                 NoteEntity.class
         },
-        version = 1
+        version = 2
 )
 public abstract class AppDatabase extends RoomDatabase {
 
@@ -28,7 +28,9 @@ public abstract class AppDatabase extends RoomDatabase {
                             context.getApplicationContext(),
                             AppDatabase.class,
                             "wood_db"
-                    ).build();
+                    )
+                    .fallbackToDestructiveMigration()
+                    .build();
                 }
             }
         }

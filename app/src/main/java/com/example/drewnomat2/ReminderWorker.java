@@ -31,6 +31,10 @@ public class ReminderWorker extends Worker {
 
                 long diffDays = (System.currentTimeMillis() - last.date) / (1000 * 60 * 60 * 24);
 
+                NotificationHelper.send(getApplicationContext(),
+                        "Pomiar drewna",
+                        "Wykonaj pomiar: " + w.wood.name);
+
                 if (diffDays >= w.wood.measurementFrequencyDays) {
                     NotificationHelper.send(getApplicationContext(),
                             "Pomiar drewna",

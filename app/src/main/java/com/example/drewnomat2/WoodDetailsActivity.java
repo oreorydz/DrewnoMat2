@@ -44,7 +44,7 @@ public class WoodDetailsActivity extends AppCompatActivity {
         loadData();
 
         btnAddMeasurement.setOnClickListener(v -> addMeasurement());
-        btnAddNote.setOnClickListener(v -> addNote());
+//        btnAddNote.setOnClickListener(v -> addNote());
     }
 
     private void initViews() {
@@ -54,10 +54,10 @@ public class WoodDetailsActivity extends AppCompatActivity {
 
         etWeight = findViewById(R.id.etWeight);
         etMoisture = findViewById(R.id.etMoisture);
-        etNote = findViewById(R.id.etNote);
+//        etNote = findViewById(R.id.etNote);
 
         btnAddMeasurement = findViewById(R.id.btnAddMeasurement);
-        btnAddNote = findViewById(R.id.btnAddNote);
+//        btnAddNote = findViewById(R.id.btnAddNote);
 
         chart = findViewById(R.id.chart);
 
@@ -73,12 +73,12 @@ public class WoodDetailsActivity extends AppCompatActivity {
                 tvName.setText(wood.wood.name);
                 tvInfo.setText("Typ: " + wood.wood.type + "\nWaga: " + wood.wood.initialWeight + "g");
 
-                if (wood.wood.photoPath != null) {
-                    imageView.setImageURI(android.net.Uri.parse(wood.wood.photoPath));
-                    imageView.setVisibility(android.view.View.VISIBLE);
-                } else {
-                    imageView.setVisibility(android.view.View.GONE);
-                }
+//                if (wood.wood.photoPath != null) {
+//                    imageView.setImageURI(android.net.Uri.parse(wood.wood.photoPath));
+//                    imageView.setVisibility(android.view.View.VISIBLE);
+//                } else {
+//                    imageView.setVisibility(android.view.View.GONE);
+//                }
 
                 adapter.setData(wood.measurements);
                 updateChart(wood.measurements);

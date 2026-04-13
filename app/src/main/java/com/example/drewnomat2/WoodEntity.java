@@ -17,7 +17,7 @@ public class WoodEntity {
 
     public Float initialMoisture;
 
-    public String photoPath;
+//    public String photoPath;
 
     public long createdAt;
 
