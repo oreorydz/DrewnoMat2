@@ -24,6 +24,10 @@ public interface WoodDao {
     LiveData<List<WoodEntity>> getAllWood();
 
     @Transaction
+    @Query("SELECT * FROM wood")
+    List<WoodWithDetails> getAllWoodNow();
+
+    @Transaction
     @Query("SELECT * FROM wood WHERE id = :woodId")
     LiveData<WoodWithDetails> getWoodDetails(int woodId);
 

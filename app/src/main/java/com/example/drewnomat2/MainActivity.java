@@ -5,6 +5,7 @@ import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.graphics.Bitmap;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
 import android.provider.MediaStore;
 import android.view.View;
@@ -21,6 +22,7 @@ import androidx.core.content.ContextCompat;
 import androidx.lifecycle.Observer;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
+import androidx.work.*;
 
 import java.io.IOException;
 import java.util.List;
@@ -54,6 +56,21 @@ public class MainActivity extends AppCompatActivity {
         btnCamera.setOnClickListener(v -> openCamera());
         btnGallery.setOnClickListener(v -> openGallery());
         btnSave.setOnClickListener(v -> saveWood());
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            NotificationHelper.createChannel(this);
+        }
+
+        PeriodicWorkRequest work = new PeriodicWorkRequest.Builder(
+                ReminderWorker.class,
+                1, java.util.concurrent.TimeUnit.DAYS
+        ).build();
+
+        WorkManager.getInstance(this).enqueueUniquePeriodicWork(
+                "wood_reminder",
+                ExistingPeriodicWorkPolicy.KEEP,
+                work
+        );
     }
 
     private void initViews() {
