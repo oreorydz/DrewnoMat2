@@ -9,13 +9,13 @@ public class WoodEntity {
     @PrimaryKey(autoGenerate = true)
     public int id;
 
-    public String name; // np. "buk", "jabłoń"
+    public String name;
 
-    public String type; // owocowe/liściaste/iglaste
+    public String type;
 
-    public int initialWeight; // g
+    public int initialWeight;
 
-    public Float initialMoisture; // nullable
+    public Float initialMoisture;
 
     public String photoPath;
 
@@ -23,9 +23,9 @@ public class WoodEntity {
 
     public boolean inSawdustBag;
 
-    public int measurementFrequencyDays; // np. co ile dni
+    public int measurementFrequencyDays;
 
-    public boolean isDry; // oznaczenie suchego drewna
+    public boolean isDry;
 
-    public Long sawdustStartDate; // kiedy wrzucone do worka
+    public Long sawdustStartDate;
 }

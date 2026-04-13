@@ -22,9 +22,9 @@ public class MeasurementEntity {
 
     public int woodId;
 
-    public int weight; // g
+    public int weight;
 
-    public Float moisture; // opcjonalnie
+    public Float moisture;
 
-    public long date; // timestamp
+    public long date;
 }
